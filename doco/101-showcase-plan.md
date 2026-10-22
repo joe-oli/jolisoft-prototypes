@@ -1,9 +1,11 @@
 # Jolisoft Showcase Plan
 
-Status: SQL-backed slice, hosted assessment lifecycle, RJSF foundations, and selected WPFTools scope implemented
-Last revised: 2026-10-04
+Status: SQL workflow, hosted forms/foundations, selected WPFTools, HTTP diagnostics, local documents, XML and local claims/policy runnable scopes implemented
+Last revised: 2026-10-23
 
-Owner-agreed resume point: implement `205-local-http-diagnostics-plan.md`, starting with section 3, slice 1. WPFTools and the selected RJSF/AJV chapter are closed; additional reference techniques are preserved in documents 206 and 207. HTTP diagnostics implementation has not started.
+End-of-day complete/TODO checklist: [source inventory, section 0](102-source-inventory.md#0-end-of-session-checklist--23-october-2026). Resume through `999-handoff.md`; owner is wrapping up for today. Claims/policy owner visual review and remaining historical-reference curation are pending.
+
+Current resume point: XML workbench is implemented and owner confirmed PASS (document 209). Selective ZIP/authentication/embedded-content review is recorded in document 210; local claims/profile/policy runnable scope is implemented, including catalog view and production-browser verification (document 211); owner review remains available. Then preserve historical identity-policy and authored-content references. The owner stopped the API; normal solution build and all 153 checks including HTTP now pass from standard output. HTTP diagnostics is complete and owner-tested. Local blob/document storage is implemented (document 208) and owner confirmed its upload location. WPFTools and selected RJSF/AJV are closed; additional references are in documents 206 and 207. Owner requests passes of about ten minutes, then report.
 
 Proposed repository name: `jolisoft-prototypes`
 

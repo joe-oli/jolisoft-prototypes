@@ -1,0 +1,21 @@
+.panel { margin-bottom: 100px; padding: 34px; color: #193237; background: #d9ded4; scroll-margin-top: 24px; }
+.heading { display: flex; align-items: end; justify-content: space-between; gap: 28px; margin-bottom: 26px; }
+.heading h2 { margin: 0; font: 400 2.7rem Georgia, serif; letter-spacing: -.05em; }
+.heading > p { max-width: 320px; margin: 0; color: #50615e; font-size: .86rem; }
+.upload { display: flex; align-items: end; flex-wrap: wrap; gap: 12px; }
+.upload label { flex: 1; min-width: 200px; font-size: .85rem; font-weight: 700; }
+.upload input { margin-top: 6px; }
+.upload button { min-height: 40px; }
+.status { min-height: 24px; margin: 18px 0 10px; font-weight: 600; }
+.count { color: #50615e; font-size: .85rem; }
+.document { display: flex; justify-content: space-between; gap: 24px; margin-top: 14px; padding: 22px; border: 1px solid #b6c2b9; background: #f8f5ee; }
+.details { min-width: 0; overflow-wrap: anywhere; }
+.details h3 { margin: 0 0 10px; font-size: 1.05rem; }
+.details p { margin: 0 0 6px; color: #50615e; font-size: .85rem; }
+.details .key { font-size: .75rem; }
+.key code { color: #193237; }
+.actions { display: flex; align-items: start; flex-wrap: wrap; gap: 10px; flex-shrink: 0; }
+.confirm { max-width: 240px; }
+.confirm p { margin: 0 0 8px; font-size: .85rem; }
+.confirm button { margin: 0 6px 6px 0; }
+@media (max-width: 768px) { .panel { padding: 22px; margin-bottom: 80px; }.heading { display: block; }.heading > p { margin-top: 16px; }.upload { align-items: stretch; }.upload label { flex-basis: 100%; }.upload input { width: 100%; }.document { display: block; padding: 16px; }.actions { margin-top: 16px; }.confirm { max-width: 200px; } }

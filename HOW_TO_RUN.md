@@ -53,6 +53,10 @@ The launcher opens visible API/UI terminals and defaults to Linux SQL Server `19
 
 The catalog links to DynamicQuestions and the foundations workbench. Start DynamicQuestions separately before following those links.
 
+Open `http://localhost:6173/#diagnostics` for local HTTP diagnostics. Choose a small or large JSON sample and click **Make sample request**, then inspect the previews. Large samples return all 13,000 message characters while previews stop at 4 KiB. **Refresh entries** reads collector state; **Clear collector** empties it. API restart also clears it. See `doco/205-local-http-diagnostics-plan.md` for the walkthrough and `node .\scripts\verify-http-diagnostics.mjs` for production-browser verification (stop the existing stack first).
+
+Local documents are at `http://localhost:6173/#documents`. Choose a disposable file, click **Upload file**, then download or delete that specific stored copy. Files up to 10 MiB persist across API restarts when the same storage root is used, including in the in-memory workflow profile. Duplicate names remain separate objects; delete requires per-file confirmation. See `doco/208-local-object-storage.md` for storage settings and `node .\scripts\verify-document-storage.mjs` for isolated production-browser/restart verification (stop the existing stack first).
+
 For an explicit in-memory API demonstration:
 
 ```powershell
@@ -60,6 +64,10 @@ For an explicit in-memory API demonstration:
 ```
 
 SQL-backed workflows survive API/UI restarts; in-memory workflows last only for the API process. See `doco/303-sql-backed-workflow-test.md` for the repeatable browser restart script.
+
+For the XML workbench, open `http://localhost:6173/#xml-workbench` on the running catalog. Click **Load populated sample**, then **JSON to XML to JSON**, or use **Load null-value sample** to compare null and empty values. Edit XML and click **Deserialize XML** to inspect the restored payload. See `doco/209-xml-serialization-workbench.md` for the full walkthrough and `node .\scripts\verify-xml-workbench.mjs` for isolated production-browser verification (stop the existing stack first).
+
+For local claims and policy scenarios, open `http://localhost:6173/#identity-fixtures`. Choose **Anonymous**, **Active organisation editor**, or **Active organisation viewer** and click **Evaluate scenario** to see expected 401/200/403 outcomes, then compare supplied profile claims with derived policy claims. This is a fixture simulation and does not sign you in. See `doco/211-local-claims-and-authorization.md` for the full walkthrough and `node .\scripts\verify-identity-fixtures.mjs` for isolated browser verification (stop the existing stack first).
 
 ## 4. Database deployment plan
 

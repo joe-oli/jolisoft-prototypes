@@ -1,6 +1,10 @@
 import './App.css'
 import WorkflowPanel from './WorkflowPanel'
 import WPFToolsPanel from './WPFToolsPanel'
+import DiagnosticsPanel from './DiagnosticsPanel'
+import DocumentsPanel from './DocumentsPanel'
+import XmlWorkbench from './XmlWorkbench'
+import IdentityFixturesPanel from './IdentityFixturesPanel'
 
 type ShowcaseItem = {
   number: string
@@ -54,6 +58,10 @@ function App() {
         </a>
         <div className="shell-nav__links">
           <a href="#systems">Systems</a>
+          <a href="#diagnostics">HTTP diagnostics</a>
+          <a href="#documents">Documents</a>
+          <a href="#xml-workbench">XML</a>
+          <a href="#identity-fixtures">Claims &amp; policy</a>
           <a href="#principles">Principles</a>
           <a href="#doco">Doco</a>
         </div>
@@ -91,6 +99,10 @@ function App() {
               <div>
                 <h3>{item.title}</h3>
                 <p>{item.summary}</p>
+                {item.number === '01' && <a href="#diagnostics">Open local HTTP diagnostics</a>}
+                {item.number === '01' && <p><a href="#documents">Open local documents</a></p>}
+                {item.number === '01' && <p><a href="#xml-workbench">Open XML workbench</a></p>}
+                {item.number === '01' && <p><a href="#identity-fixtures">Open claims and policy demo</a></p>}
                 {item.number === '02' && <a href="http://localhost:6174/foundations.html">Open the schema foundations workbench</a>}
               </div>
               <div className="system-card__footer">
@@ -103,6 +115,10 @@ function App() {
       </section>
 
       <WorkflowPanel />
+      <DiagnosticsPanel />
+      <DocumentsPanel />
+      <XmlWorkbench />
+      <IdentityFixturesPanel />
       <WPFToolsPanel />
 
       <section className="principles-band" id="principles">

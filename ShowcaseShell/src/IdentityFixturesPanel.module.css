@@ -1,0 +1,28 @@
+.panel { margin-bottom: 100px; padding: 34px; color: #193237; background: #d5e0e1; scroll-margin-top: 24px; }
+.heading { display: flex; align-items: end; justify-content: space-between; gap: 28px; margin-bottom: 26px; }
+.heading h2 { margin: 0; font: 400 2.7rem Georgia, serif; letter-spacing: -.05em; }
+.heading > p { max-width: 350px; margin: 0; color: #354e4b; font-size: .86rem; }
+.actions { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; }
+.selector { min-width: 200px; }
+.actions label { display: block; font-size: .85rem; font-weight: 700; }
+.actions select { margin-top: 7px; max-width: 100%; }
+.actions button { min-height: 40px; }
+.status { margin: 18px 0; min-height: 24px; font-weight: 600; }
+.result { padding: 22px; border: 1px solid #b1c0c1; background: #f8f5ee; }
+.resultHeading { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+.resultHeading h3 { margin: 0; font-size: 1.15rem; }
+.result > p { font-size: .88rem; }
+.result .previous { font-weight: 700; }
+.stages { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; margin-top: 24px; }
+.stages > section { min-width: 0; border-top: 1px solid #c8c9c0; padding-top: 16px; overflow-wrap: anywhere; }
+.stages h4 { font-size: .95rem; margin: 0 0 14px; }
+.stages p, .profile { font-size: .85rem; }
+.note { color: #50615e; }
+.profile { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 14px; }
+.profile dd { margin: 0; }
+.claims dl { margin: 0; font-size: .8rem; }
+.claims dt { overflow-wrap: anywhere; font-weight: 600; }
+.claims dd { margin: 6px 0 16px; }
+.claims pre { padding: 12px; margin: 0; max-height: 240px; overflow: auto; background: #eeebe3; white-space: pre-wrap; overflow-wrap: anywhere; color: #193237; font-size: .76rem; }
+.panel code { color: #193237; }
+@media (max-width: 768px) { .panel { margin-bottom: 80px; padding: 22px; }.heading { display: block; }.heading > p { margin-top: 16px; }.actions { align-items: stretch; }.selector { min-width: 0; width: 100%; }.stages { grid-template-columns: 1fr; }.result { padding: 16px; }.profile { grid-template-columns: 1fr; gap: 4px; }.profile dd { margin-bottom: 6px; } }

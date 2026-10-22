@@ -10,6 +10,15 @@ builder.Services.AddCors(options => options.AddPolicy("ShowcaseShell", policy =>
 		.AllowAnyHeader()
 		.AllowAnyMethod()));
 builder.Services.AddSingleton<IPlatformGateway, FakePlatformGateway>();
+builder.Services.AddSingleton<LocalHttpDiagnostics>();
+builder.Services.AddSingleton<XmlSerializationWorkbench>();
+builder.Services.AddSingleton<ClaimProfileNormalizer>();
+builder.Services.AddSingleton<IOrganisationDirectory, FixtureOrganisationDirectory>();
+builder.Services.AddSingleton<ClaimProfileResolver>();
+builder.Services.AddAuthorization(FixturePolicy.Configure);
+builder.Services.AddTransient<FixturePolicyDemo>();
+builder.Services.AddSingleton<IObjectStorage>(_ => new FileSystemObjectStorage(
+    builder.Configuration["LocalObjectStorage:RootPath"] ?? Path.Combine(builder.Environment.ContentRootPath, ".local-data", "objects")));
 
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
 if (string.IsNullOrWhiteSpace(connectionString))
@@ -25,6 +34,7 @@ else
 var app = builder.Build();
 
 app.UseMiddleware<RequestTimingMiddleware>();
+app.UseMiddleware<HttpDiagnosticsMiddleware>();
 app.UseCors("ShowcaseShell");
 app.MapControllers();
 
