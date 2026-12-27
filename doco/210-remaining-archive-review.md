@@ -74,7 +74,7 @@ Next recommended extraction: a small **local claims/profile and authorization de
 2. Add an explicitly labelled local fixture identity/policy demonstration showing anonymous, allowed and forbidden outcomes, with controller checks and a small catalog view if the technique warrants it. Fixture selection must not be described as real authentication or JWT signature validation.
 3. Preserve cookie/OIDC event and custom-policy techniques as standalone references after targeted review. Keep real provider setup optional and outside the default demonstration.
 
-Follow with the authored-content completion/close/player/print adapter reference and selected policy/PDF review. Owner clipboard-link salvage remains the owner's task. All archive families retain unreviewed material; temp stays required and untouched.
+Follow with the authored-content completion/close/player/print adapter reference and selected policy/PDF review. All archive families retain unreviewed material; temp stays required and untouched.
 
 No runtime changes were made in this review; builds/browser checks were not rerun because only inventory/handoff documentation changed. Validation consisted of read-only ZIP enumeration/hashing, source comparisons, XML parsing/counts, targeted call-site inspection and Markdown whitespace checking.
 
@@ -90,4 +90,4 @@ The selected authored-content hooks are now summarized in [213-authored-content-
 
 The wider archive review found a host-side completion prototype in `testRepo/AJAX-Temp-Testing#2.txt`: duplicate `CompletedAt` handling, lookup-before-insert behavior, and a proposed POST to `api/Account/SetExportReadinessInternalTraining`. `testRepo5` contains an EF `ExportReadiness` model/table mapping, and `testRepo6` contains a generated Dataverse `aus_exportreadiness` entity and active/expiry/organisation query prototype. No completed implementation of the proposed API route or end-to-end iframe-host/API wiring was located. The completion API call may occur immediately from the host or later when the iframe closes and the host resumes; the archive does not establish a definitive timing.
 
-No runtime was started and no archive file was modified. Remaining non-source assets, PDFs/media, other ZIP entries, policy details, and the owner's clipboard-link notes remain outside this preservation slice.
+No runtime was started and no archive file was modified. Remaining non-source assets, PDFs/media, other ZIP entries, and policy details remain outside this preservation slice.

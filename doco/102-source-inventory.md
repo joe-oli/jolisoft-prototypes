@@ -21,7 +21,6 @@ Remaining TODOs, in recommended order:
 
 - [ ] Agent/owner as selected: continue selective preservation beyond the completed identity and authored-content references. Review remaining non-source ZIP assets, PDFs/media and policy details only in bounded slices.
 - [ ] Agent, separate maintenance task: review the existing NuGet cryptography vulnerability warnings recorded by builds. No package upgrades were made during these slices.
-- [ ] Owner: salvage the 38 clipboard-link notes, as detailed in section 4. No clipboard application source extraction is planned.
 
 Latest evidence: 153 backend checks including HTTP passed; claims/policy catalog build, lint, production Edge scenarios, error recovery and mobile layout passed; owner visual review PASS. Selected identity and authored-content references are recorded in [212](212-cookie-oidc-and-custom-policy-reference.md) and [213](213-authored-content-adapter-reference.md). No pending SQL deployment or EF regeneration. Keep work near ten-minute checkpoints, verify root `temp/` exists before repository work, and do not modify/delete it or treat archive curation as complete.
 
@@ -31,7 +30,7 @@ Latest evidence: 153 backend checks including HTTP passed; claims/policy catalog
 | --- | --- | --- |
 | `temp/testRepo` | Route experiments, reference material, images, and ZIP archives | Review individual assets when a selected example needs them; Selected ZIP source files compared on 2026-10-23; see document 210 for results and remaining asset limits. |
 | `temp/testRepo2` | Earlier multi-tier API/UI, CRM/shared layers, and test projects | Compare with later full-system versions before copying techniques; avoid maintaining duplicate systems. |
-| `temp/testRepo3` | RJSF foundations, request/response logging, blob abstractions, MVC examples, and clipboard link notes | Foundations, logging and local blob/document boundaries extracted. Clipboard links are an owner salvage task; no clipboard source extraction is planned. |
+| `temp/testRepo3` | RJSF foundations, request/response logging, blob abstractions and MVC examples | Foundations, logging and local blob/document boundaries extracted. |
 | `temp/testRepo4` | Focused CRM DynamicQuestions, working variants, CLI notes | Focused form techniques already extracted; retain historical packaging/model-generation references. |
 | `temp/testRepo5` | Later full systems, desktop integration tooling, API/EF examples, Node backend, and authentication experiments | Candidate document/service boundaries, serialization, and local integration tools; compare overlapping versions first. |
 | `temp/testRepo6` | WPF/CRM workbench, generated models, DynamicQuestions evolution, MVC/API examples, TypeScript and embedded-content experiments | Selected WPF/Dataverse scope extracted and visually verified. Broader CRM modules remain separate historical references. |
@@ -49,7 +48,6 @@ Latest evidence: 153 backend checks including HTTP passed; claims/policy catalog
 | Request/response body logging | testRepo3 `LogToAppInsightsSolution/LogToAppInsightsWebAPI/Middlewares/` and testRepo6 `TryoutWebApi_v2/Middlewares/` | Implemented on 2026-10-22: collector/controller/echo, bounded capture and catalog view. Production-browser verification and agent screenshot inspection passed; owner tested it without errors. Archived pairs are byte-identical by SHA256; no duplicate extraction needed. See `205-local-http-diagnostics-plan.md`. |
 | Blob/document service boundaries | testRepo3 blob interface/implementation and testRepo6 shared `IDocumentLibrary`, `IDocumentManagement`, `DocumentLibrary` | Reviewed upload/list/get/delete and library add/download/classification boundaries. Implemented on 2026-10-22: filesystem bucket/key store, controller API and catalog UI; production-browser checks verified metadata and byte integrity across API restart. Owner visual review remains available. See `208-local-object-storage.md`. Historical library implementation couples SharePoint and CRM adapters; extract the boundary rather than those dependencies. |
 | Serialization and integration tools | testRepo5 `CIX.TestIntegrationTool/SerializeTest.cs` and selected `MainWindow.xaml.cs` handlers | Reviewed XML namespace/order annotations and SOAP typed-message conversion. Implemented (2026-10-23): fictional XML model, serializer/controller API and catalog editors, with backend and production-browser verification. Owner tested and confirmed PASS on 2026-10-23. See `209-xml-serialization-workbench.md`. DB/WCF/email/SignalR dependencies are not ported. |
-| Clipboard links | `temp/testRepo3/WPFClipboard` | Contains 38 top-level .txt link-note files and no .cs/.xaml/.csproj/.sln/.zip files found recursively. Owner clarification (2026-10-22): the executable may have generated these links without its source being saved. Only the links need salvage; no further clipboard source search or extraction is planned. |
 | Authentication and embedded-content examples | testRepo5/testRepo6 authentication projects and export-readiness experiments | Selected call sites reviewed on 2026-10-23; see `210-remaining-archive-review.md`. Local claims/profile/policy runnable scope implemented and production-browser verified (document 211); owner review remains available. Auth policy/PDF and player/completion/print adapter references remain open. |
 
 ## 3. WPFTools completion and next extraction
@@ -59,8 +57,4 @@ WPFTools preserves selected Dataverse query construction and result handling wit
 The local service deliberately supports a limited query subset and throws for unsupported features. This completes the chosen runnable scope, not every archived WPF feature. Custom ordering, nested/outer joins, broad metadata and live generation remain deferred. See `204-wpf-dataverse-query-plan.md` and `WPFTools/README.md`.
 
 HTTP diagnostics, local blob/document storage and the focused XML workbench are implemented. Owner XML review passed. Selected ZIP source and authentication/embedded-content review is recorded in `210-remaining-archive-review.md`; claims/profile/policy runnable scope is implemented and browser-verified with owner PASS (document 211); selected identity/custom-policy/PDF concepts are preserved in document 212. The authored-content adapter and other non-source ZIP assets remain for selective review; this inventory does not authorize deleting `temp/`.
-
-## 4. Owner task
-
-- [ ] Owner: explicitly review and salvage the links in the 38 `.txt` files under `temp/testRepo3/WPFClipboard` before deleting the historical archive. Recorded 2026-10-22. The owner will handle this task; no clipboard application source extraction is required.
 
