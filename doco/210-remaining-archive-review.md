@@ -77,3 +77,9 @@ Next recommended extraction: a small **local claims/profile and authorization de
 Follow with the authored-content completion/close/player/print adapter reference and selected policy/PDF review. Owner clipboard-link salvage remains the owner's task. All archive families retain unreviewed material; temp stays required and untouched.
 
 No runtime changes were made in this review; builds/browser checks were not rerun because only inventory/handoff documentation changed. Validation consisted of read-only ZIP enumeration/hashing, source comparisons, XML parsing/counts, targeted call-site inspection and Markdown whitespace checking.
+
+## 5. Follow-up: identity reference preservation (2026-12-28)
+
+The owner visually reviewed the claims/policy catalog and reported PASS. The next selected preservation slice semantically reviewed the historical cookie/OIDC event flow, custom-policy layer structure, and the one-page OIDC PDF. Fictional summaries, safe boundaries, and explicit non-deployment caveats are now in [212-cookie-oidc-and-custom-policy-reference.md](./212-cookie-oidc-and-custom-policy-reference.md). No historical code, XML, tenant identifiers, endpoint values, keys, credentials, or business claim values were copied. Nothing under `temp/` was modified.
+
+The standalone authored-content adapter reference remains the next recommended archive-preservation slice. The wider archive is still not fully reviewed or salvaged.

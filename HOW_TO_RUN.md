@@ -17,6 +17,56 @@ npm run build
 
 The required historical `temp/` folder must exist at the repository root before repository work. Do not modify it.
 
+## Automated checks
+
+There is no single command that runs every check; use the relevant groups below. Install frontend dependencies with `npm ci` in both frontend folders when setting up or after dependency changes.
+
+### Backend and console checks
+
+From the repository root:
+
+```powershell
+.\Build-Local-Backend.ps1
+dotnet .\Jolisoft.Demo.WebAPI.Checks\bin\Debug\net10.0\Jolisoft.Demo.WebAPI.Checks.dll
+dotnet run --project .\WPFTools\Jolisoft.WPFTools.Checks\Jolisoft.WPFTools.Checks.csproj
+```
+
+The WebAPI checks are a console runner, not a `dotnet test` project; the last recorded run printed 153 passing backend checks, including live HTTP checks. WPFTools has a separate console-check runner and requires no API, SQL, or Dataverse service. These are distinct check programs; run both to cover both areas.
+
+### Frontend checks
+
+Run from each frontend directory:
+
+```powershell
+npm run build
+npm run lint
+```
+
+For the DynamicQuestions Playwright suite, run `npm run test:browser` from `DynamicQuestions` after building. It uses installed Edge and requires port 6174 to be free.
+
+### Isolated catalog browser checks
+
+After building the backend and `ShowcaseShell`, run these from the repository root:
+
+```powershell
+node .\scripts\verify-http-diagnostics.mjs
+node .\scripts\verify-document-storage.mjs
+node .\scripts\verify-xml-workbench.mjs
+node .\scripts\verify-identity-fixtures.mjs
+```
+
+These scripts use Playwright from `DynamicQuestions` and installed Edge. Install dependencies in `ShowcaseShell` and `DynamicQuestions` first. Stop any local stack using ports 6041 or 6173; each script starts its own temporary API/UI processes and refuses occupied ports. Feature-specific details and verification evidence are in [205](./doco/205-local-http-diagnostics-plan.md), [208](./doco/208-local-object-storage.md), [209](./doco/209-xml-serialization-workbench.md), and [211](./doco/211-local-claims-and-authorization.md).
+
+### SQL-backed persistence check (opt-in)
+
+This check requires the private SQL connection string and deliberately leaves its created demo row in the database:
+
+```powershell
+node .\scripts\verify-workflow-restart.mjs
+```
+
+See [303-sql-backed-workflow-test.md](./doco/303-sql-backed-workflow-test.md) for connection setup and behavior.
+
 ## 2. DynamicQuestions and RJSF foundations
 
 ```powershell

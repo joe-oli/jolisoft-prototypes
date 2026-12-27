@@ -1,8 +1,8 @@
 # Source inventory and next extraction
 
-Surveyed: 2026-10-03; selected reviews and current checklist updated through 2026-10-23. This is a working inventory of project families and selected source techniques, not a claim that every archived file has been reviewed or salvaged. Everything under root `temp/` remains read-only.
+Surveyed: 2026-10-03; selected reviews and current checklist updated through 2026-12-28. This is a working inventory of project families and selected source techniques, not a claim that every archived file has been reviewed or salvaged. Everything under root `temp/` remains read-only.
 
-## 0. End-of-session checklist — 23 October 2026
+## 0. End-of-session checklist — 28 December 2026
 
 This is the current completion/TODO list for resuming later. Detailed source notes below and older chronological handoff entries do not override this checklist.
 
@@ -13,18 +13,17 @@ This is the current completion/TODO list for resuming later. Detailed source not
 | Local blob/document storage | Complete: filesystem API, catalog UI, binary integrity and API-restart checks. Owner tested an upload and confirmed its local location. | [208](208-local-object-storage.md) |
 | XML serialization workbench | Complete: serializer/API, catalog editors, backend/browser checks. Owner confirmed PASS. | [209](209-xml-serialization-workbench.md) |
 | Selected ZIP/authentication/embedded-content survey | Review checkpoint complete: 42 selected ZIP source files compared; findings/limits recorded. Entire archive is not yet salvaged. | [210](210-remaining-archive-review.md) |
-| Local claims/profile/policy runnable demo | Implementation complete: normalization, fixture directory, policy API and catalog UI. Backend/HTTP and production-browser checks passed. Owner visual review pending. | [211](211-local-claims-and-authorization.md) |
+| Local claims/profile/policy runnable demo | Implementation and backend/browser verification complete; owner visual review PASS. | [211](211-local-claims-and-authorization.md) |
+| Historical cookie/OIDC and custom-policy/PDF references | Selected concepts preserved as fictional, non-deployable guidance; no tenant or secret details copied. | [212](212-cookie-oidc-and-custom-policy-reference.md) |
 
 Remaining TODOs, in recommended order:
 
-- [ ] Owner: review the claims/policy catalog at `http://localhost:6173/#identity-fixtures` on the running local stack. Compare anonymous/editor/viewer (401/200/403) and profile-error cases; record feedback or PASS.
-- [ ] Agent, next preservation slice: make historical cookie/OIDC event techniques and selected custom-policy/PDF material independently useful as fictional references. Review semantics before claiming salvage; avoid copying tenant/secret/business identities. Keep current demo access unchanged.
-- [ ] Agent: preserve the authored-content adapter techniques (player-variable initialization, completion versus close, print preparation), with fictional standalone examples. Avoid duplicating the existing DynamicQuestions handshake or copying the training media wholesale.
+- [ ] Agent, next preservation slice: preserve the authored-content adapter techniques (player-variable initialization, completion versus close, print preparation) with fictional standalone examples. Avoid duplicating the existing DynamicQuestions handshake or copying the training media wholesale.
 - [ ] Agent/owner as selected: continue reviewing non-source ZIP assets, PDFs/media, policy details and other unreviewed archive material. The 42-source-file comparison was bounded, not exhaustive.
 - [ ] Agent, separate maintenance task: review the existing NuGet cryptography vulnerability warnings recorded by builds. No package upgrades were made during these slices.
 - [ ] Owner: salvage the 38 clipboard-link notes, as detailed in section 4. No clipboard application source extraction is planned.
 
-Latest evidence: 153 backend checks including HTTP passed; the final claims/policy catalog build, lint and production Edge scenario/error-recovery/mobile checks passed. Temporary verification API/UI processes were stopped. No pending SQL deployment or EF regeneration. Work is stopping for the day; do not begin another slice until the owner resumes. On resume, read `999-handoff.md`, verify root temp exists, and keep work near ten-minute checkpoints. Preserve generic documentation paths such as `C:\Path\To\Source\...`. Do not modify/delete temp or treat curation as complete.
+Latest evidence: 153 backend checks including HTTP passed; claims/policy catalog build, lint, production Edge scenarios, error recovery and mobile layout passed; owner visual review PASS. Selected identity references are recorded in [212](212-cookie-oidc-and-custom-policy-reference.md). No pending SQL deployment or EF regeneration. Keep work near ten-minute checkpoints, verify root `temp/` exists before repository work, and do not modify/delete it or treat archive curation as complete.
 
 ## 1. Archive families
 
@@ -59,7 +58,7 @@ WPFTools preserves selected Dataverse query construction and result handling wit
 
 The local service deliberately supports a limited query subset and throws for unsupported features. This completes the chosen runnable scope, not every archived WPF feature. Custom ordering, nested/outer joins, broad metadata and live generation remain deferred. See `204-wpf-dataverse-query-plan.md` and `WPFTools/README.md`.
 
-HTTP diagnostics, local blob/document storage and the focused XML workbench are implemented. Owner XML review passed. Selected ZIP source and authentication/embedded-content review is recorded in `210-remaining-archive-review.md`; claims/profile/policy runnable scope is implemented and browser-verified (document 211); historical identity/custom-policy and authored-content references remain next after owner review. Non-source ZIP assets, custom policies/PDF and authored-content adapters still need preservation; this inventory does not authorize deleting `temp/`.
+HTTP diagnostics, local blob/document storage and the focused XML workbench are implemented. Owner XML review passed. Selected ZIP source and authentication/embedded-content review is recorded in `210-remaining-archive-review.md`; claims/profile/policy runnable scope is implemented and browser-verified with owner PASS (document 211); selected identity/custom-policy/PDF concepts are preserved in document 212. The authored-content adapter and other non-source ZIP assets remain for selective review; this inventory does not authorize deleting `temp/`.
 
 ## 4. Owner task
 

@@ -117,16 +117,12 @@ Start the local stack with `.\Start-Local-Stack.ps1` (or `-UseInMemory` for the 
 
 The local-simulation label stays visible. This page does not log the user in, issue a cookie, accept arbitrary claim/permission input or change other demonstrations' access. Input/output values are fictional fixtures.
 
-After backend/catalog builds and dependency installation in ShowcaseShell and DynamicQuestions, stop any stack on ports 6041/6173 and run:
+See [Automated checks](../HOW_TO_RUN.md#automated-checks) for the repository-wide build and test index. The identity-fixture browser script exercises all seven scenario/status combinations plus UI recovery and mobile-layout checks; it also reads ordinary workflow access and uploads/deletes no owner documents.
 
-```powershell
-node .\scripts\verify-identity-fixtures.mjs
-```
+Validation on 2026-10-23: catalog build and lint passed. Production-browser checks passed all seven actual HTTP statuses, expected outcomes without transport-error alerts, resolved-profile versus denied-policy distinction, edit-permission display, missing-name display, skipped policies after bad profile input, previous-selection/result retention, API error/reload recovery, no browser cookies, unchanged workflow access and mobile width. An accessible-label issue found during the first run was fixed by keeping the select's label separate from its option text; the final full run passed. Agent inspected desktop/mobile screenshots: readable with no panel overflow. Temporary API/UI stopped. Backend unchanged in this slice; previous 153 API checks remain backend evidence.
 
-The script uses installed Edge and DynamicQuestions' existing Playwright dependency. It refuses occupied loopback ports, starts hidden production-preview/API processes without SQL and with isolated ignored storage, and stops only its own processes. It evaluates fixtures and reads ordinary workflow access; it uploads/deletes no owner documents. Screenshots and logs are under ignored `artifacts/verification/identity-fixtures/`.
-
-Validation on 2026-10-23: catalog build and lint passed. Production-browser checks passed all seven actual HTTP statuses, expected outcomes without transport-error alerts, resolved-profile versus denied-policy distinction, edit-permission display, missing-name display, skipped policies after bad profile input, previous-selection/result retention, API error/reload recovery, no browser cookies, unchanged workflow access and mobile width. An accessible-label issue found during the first run was fixed by keeping the select's label separate from its option text; the final full run passed. Agent inspected desktop/mobile screenshots: readable with no panel overflow. Temporary API/UI stopped. Backend unchanged in this slice; previous 153 API checks remain backend evidence. Owner visual review pending.
+Owner visual review follow-up (2026-12-28): PASS.
 
 ## 6. Remaining curation
 
-Selected runnable claims/profile/policy scope is implemented. After owner review, preserve historical cookie/OIDC event and custom-policy/PDF techniques as standalone references, then the authored-content player/completion/close/print adapter reference identified in document 210. These source areas are not yet independently salvaged in full; temp remains required. Do not expand authentication on existing demos without a specific request.
+Selected runnable claims/profile/policy scope is implemented and owner-reviewed PASS. Historical cookie/OIDC and custom-policy/PDF concepts are preserved in document 212. The authored-content player/completion/close/print adapter is the next standalone reference identified in document 210. Other source areas are not yet independently salvaged in full; temp remains required. Do not expand authentication on existing demos without a specific request.
