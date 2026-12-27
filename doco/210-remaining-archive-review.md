@@ -83,3 +83,11 @@ No runtime changes were made in this review; builds/browser checks were not reru
 The owner visually reviewed the claims/policy catalog and reported PASS. The next selected preservation slice semantically reviewed the historical cookie/OIDC event flow, custom-policy layer structure, and the one-page OIDC PDF. Fictional summaries, safe boundaries, and explicit non-deployment caveats are now in [212-cookie-oidc-and-custom-policy-reference.md](./212-cookie-oidc-and-custom-policy-reference.md). No historical code, XML, tenant identifiers, endpoint values, keys, credentials, or business claim values were copied. Nothing under `temp/` was modified.
 
 The standalone authored-content adapter reference remains the next recommended archive-preservation slice. The wider archive is still not fully reviewed or salvaged.
+
+## 6. Follow-up: authored-content reference preservation (2026-12-28)
+
+The selected authored-content hooks are now summarized in [213-authored-content-adapter-reference.md](./213-authored-content-adapter-reference.md). The reference documents player-variable initialization, separate completion/close actions, print preparation, and explicit source/origin/payload validation using fictional ACME examples. It does not copy the exported training media or vendor runtime.
+
+The wider archive review found a host-side completion prototype in `testRepo/AJAX-Temp-Testing#2.txt`: duplicate `CompletedAt` handling, lookup-before-insert behavior, and a proposed POST to `api/Account/SetExportReadinessInternalTraining`. `testRepo5` contains an EF `ExportReadiness` model/table mapping, and `testRepo6` contains a generated Dataverse `aus_exportreadiness` entity and active/expiry/organisation query prototype. No completed implementation of the proposed API route or end-to-end iframe-host/API wiring was located. The completion API call may occur immediately from the host or later when the iframe closes and the host resumes; the archive does not establish a definitive timing.
+
+No runtime was started and no archive file was modified. Remaining non-source assets, PDFs/media, other ZIP entries, policy details, and the owner's clipboard-link notes remain outside this preservation slice.

@@ -15,15 +15,15 @@ This is the current completion/TODO list for resuming later. Detailed source not
 | Selected ZIP/authentication/embedded-content survey | Review checkpoint complete: 42 selected ZIP source files compared; findings/limits recorded. Entire archive is not yet salvaged. | [210](210-remaining-archive-review.md) |
 | Local claims/profile/policy runnable demo | Implementation and backend/browser verification complete; owner visual review PASS. | [211](211-local-claims-and-authorization.md) |
 | Historical cookie/OIDC and custom-policy/PDF references | Selected concepts preserved as fictional, non-deployable guidance; no tenant or secret details copied. | [212](212-cookie-oidc-and-custom-policy-reference.md) |
+| Authored-content adapter reference | Player variables, separate completion/close actions, print preparation and source/origin guards documented as fictional examples. | [213](213-authored-content-adapter-reference.md) |
 
 Remaining TODOs, in recommended order:
 
-- [ ] Agent, next preservation slice: preserve the authored-content adapter techniques (player-variable initialization, completion versus close, print preparation) with fictional standalone examples. Avoid duplicating the existing DynamicQuestions handshake or copying the training media wholesale.
-- [ ] Agent/owner as selected: continue reviewing non-source ZIP assets, PDFs/media, policy details and other unreviewed archive material. The 42-source-file comparison was bounded, not exhaustive.
+- [ ] Agent/owner as selected: continue selective preservation beyond the completed identity and authored-content references. Review remaining non-source ZIP assets, PDFs/media and policy details only in bounded slices.
 - [ ] Agent, separate maintenance task: review the existing NuGet cryptography vulnerability warnings recorded by builds. No package upgrades were made during these slices.
 - [ ] Owner: salvage the 38 clipboard-link notes, as detailed in section 4. No clipboard application source extraction is planned.
 
-Latest evidence: 153 backend checks including HTTP passed; claims/policy catalog build, lint, production Edge scenarios, error recovery and mobile layout passed; owner visual review PASS. Selected identity references are recorded in [212](212-cookie-oidc-and-custom-policy-reference.md). No pending SQL deployment or EF regeneration. Keep work near ten-minute checkpoints, verify root `temp/` exists before repository work, and do not modify/delete it or treat archive curation as complete.
+Latest evidence: 153 backend checks including HTTP passed; claims/policy catalog build, lint, production Edge scenarios, error recovery and mobile layout passed; owner visual review PASS. Selected identity and authored-content references are recorded in [212](212-cookie-oidc-and-custom-policy-reference.md) and [213](213-authored-content-adapter-reference.md). No pending SQL deployment or EF regeneration. Keep work near ten-minute checkpoints, verify root `temp/` exists before repository work, and do not modify/delete it or treat archive curation as complete.
 
 ## 1. Archive families
 
