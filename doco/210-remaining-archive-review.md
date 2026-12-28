@@ -1,37 +1,12 @@
-# Selective archive review: ZIPs, identity and embedded content
+# Selective archive review: identity and online training
 
 Reviewed: 2026-10-23, after owner XML workbench PASS. This is a bounded source review, not a declaration that the archive is fully salvaged. Nothing under temp was modified, extracted to disk, executed or deleted. No historical authentication/cloud service was contacted.
 
-## 1. ZIP source comparison
+## 1. Authentication evidence: names versus implementation
 
-The four located ZIPs under `temp/testRepo/zip` were opened read-only using .NET ZipArchive. Entries were listed, then selected source bytes were hashed and compared with unpacked copies elsewhere in temp. A targeted search ignoring ignore-files found the same four ZIPs, excluding dependency/build/Git directories.
+`TryoutMvcWithLoginSolution` is an MVC template with cookie-consent policy and startup logging. Its reviewed Startup/HomeController do not register authentication or implement login. A project name containing Login is not proof of a working login flow.
 
-| Archive | Total entries | C#/Razor/project files compared | Byte-identical unpacked counterpart | Whitespace-only difference | Other difference |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| DotnetMVCAppSolution.zip | 148 | 12 | 11 | 0 | 1 |
-| LogToAppInsightsSolution.zip | 365 | 7 | 3 | 4 | 0 |
-| TryoutMvcWithLoginSolution.zip | 471 | 15 | 15 | 0 | 0 |
-| TryoutWebApi_v2.zip | 143 | 8 | 1 | 4 | 3 |
-| Total | 1127 | 42 | 30 | 8 | 4 |
-
-Compared extensions were .cs, .cshtml and .csproj, excluding dependency/build folders. All 42 have a corresponding unpacked source path. Byte differences were followed up with whitespace-normalized comparisons and selected changed-line inspection:
-
-- MVC Program: configuration-builder/startup logging variations, including optional reloadable appsettings.
-- API controller: later unpacked copy adds logging and deliberately failing request examples.
-- API Startup: telemetry registration and developer/exception-handler variations.
-- API project: later unpacked copy adds a Newtonsoft.Json package reference.
-
-Request/response logging code differs only in whitespace between these ZIP entries and unpacked copies; the technique has already been extracted into bounded diagnostics. No distinct new runnable system was identified in this selected ZIP source set. That finding does not cover every ZIP asset, configuration/reference file, vendor script, binary or metadata entry. Do not label these entire ZIPs fully salvaged on this evidence alone.
-
-Machine-readable per-entry SHA256 comparison results are under ignored `artifacts/verification/archive-review/zip-source-comparison.json`. The table and explanations above preserve the useful conclusions without requiring that temporary artifact or the ZIPs.
-
-## 2. Authentication evidence: names versus implementation
-
-`TryoutMvcWithLoginSolution` is an MVC template with cookie-consent policy and startup logging. Its reviewed Startup/HomeController do not register authentication or implement login; all 15 selected ZIP source files are byte-identical to unpacked copies. A project name containing Login is not proof of a working login flow.
-
-`temp/testRepo5/OpenIdConnect-Example` contains a PDF reference, not a located source project. Its PDF was not read in this pass.
-
-`temp/testRepo5/ADB2C` contains notes and five custom-policy XML files. They are not merely a runnable C# app. Structural XML inspection found:
+An earlier review, made while the source files were available, examined notes and five custom-policy XML definitions. The owner has since removed their folder. The findings below record that earlier inspection; the source files are not assumed to be present or needed to read the curated reference.
 
 | Policy-file role | TechnicalProfile nodes | UserJourney nodes | ClaimsTransformation nodes |
 | --- | ---: | ---: | ---: |
@@ -41,7 +16,7 @@ Machine-readable per-entry SHA256 comparison results are under ignored `artifact
 | Base variant 2 | 199 | 0 | 0 |
 | Base variant 1 | 2 | 0 | 92 |
 
-These counts establish the presence of policy definitions, not successful deployment, completeness of inheritance, working sign-in or modern platform compatibility. Tenant identities, keys, endpoint values and policy contents were not copied into curated examples. The policies and PDF still need selective semantic review before their techniques can be called independently preserved.
+These counts established the structure of the reviewed material, not successful deployment, complete inheritance, working sign-in or modern platform compatibility. Tenant identities, keys, endpoint values and policy contents were not copied into curated examples. The original files are no longer available for further review; the standalone summary is in document 212.
 
 The older full MVC application's Startup **does** contain cookie/OIDC registration and UseAuthentication, with Authorize attributes on API controllers. It configures cookie lifetime/sliding expiration, translates API login redirects into 401 responses, and maps token claims into an application profile. The token handler includes an optional given-name fallback and nested JSON business-authorisation parsing before a CRM/service lookup. These are concrete source call sites, not a verified live sign-in.
 
@@ -54,40 +29,38 @@ Useful extraction boundaries:
 - Demonstrate application policy decisions and 401 versus 403 separately from claim parsing. A decoded JWT payload alone is not proof of authentication.
 - Preserve historical cookie/OIDC event concepts as reference; do not copy historical token parsing, personal-data logging or claim-array assumptions unchanged.
 
-This review identifies the techniques but does not yet preserve complete replacement code or every policy definition. Authentication remains an open curation item.
+This review did not preserve replacement code or every policy definition. No further policy review is currently planned; the preserved summary is in document 212.
 
-## 3. Embedded-content evidence
+## 2. Embedded-content evidence
 
-The two `POCExportReadyness` families serve static exported content with a small Express server. The simplified variant reads URL parameters to display a greeting, navigates to a final page, sends CompletedAt to the parent on final-page load, and sends Close when Done is clicked. The fuller export has authored hooks that transfer query data into player variables, set a display date, inject print CSS and send separate completion/close messages. Its standalone finalPage.html sends completion only on a Finalize click; these are distinct triggers, not evidence of server-confirmed course completion.
+Two historical online-course examples use a small Express web server. One reads URL values to display a greeting, opens a final page, reports completion, and sends a separate close message when Done is clicked. The other fills in course display values, sets a date, prepares the print layout, and reports completion or close. Its separate final page reports completion only when Finalize is clicked. These are different ways the course can report progress; none proves that the CRM saved a completion record.
 
 The historical callbacks post JSON strings with wildcard target origins. A future adapted reference must use explicit origins and check the sending window/message shape. DynamicQuestions already preserves a stronger host handshake, source/origin checks and host-owned state. Another generic iframe handshake app would largely duplicate that work.
 
-The distinct material worth preserving is the authored-content adapter: initialise player variables, report completion separately from requesting close, and prepare a print view. That can initially be a self-contained fictional reference rather than copying the exported training media or vendor runtime. Follow-up filename search located `public/hostPage.html` (capital P). It embeds a remotely hosted story URL with query parameters and logs/alerts incoming message data. It does not check origin/source or persist completion. Do not infer working host persistence from the messages or alert display.
+The distinct material worth preserving is the online training course flow: pass display information to the course, report completion separately from closing it, and allow certificate printing. These ideas are summarized in document 213 without copying course media or player software. A previously reviewed `public/hostPage.html` opened a remote course and only logged or displayed incoming messages; it did not check who sent them or save completion. Do not infer a working CRM update from those messages.
 
-Media, PDFs, every generated trigger, and vendor/runtime files were not exhaustively reviewed. This pass does not classify their contents as salvaged or grant permission to delete them.
+Every generated trigger and vendor/runtime file was not exhaustively reviewed. This pass does not classify their contents as salvaged or grant permission to delete them.
 
-## 4. Recommended next work
+## 3. Preservation status and optional follow-up
 
-Next recommended extraction: a small **local claims/profile and authorization demonstration**, starting with pure parsing and fixture checks. Use a separate fictional demonstration boundary; do not retrofit authentication onto the current workflow, document or diagnostics endpoints as an incidental change.
+The local claims/profile/policy demonstration is implemented and owner-reviewed PASS (document 211). Selected cookie/OIDC and custom-policy concepts are preserved as fictional references (document 212), and the online training course flow is documented in document 213.
 
-1. Preserve a typed ACME profile normalizer and fake organisation lookup with positive/negative fixtures. Document the historical source behavior and intentional changes. No live provider, tenant or token is required.
-2. Add an explicitly labelled local fixture identity/policy demonstration showing anonymous, allowed and forbidden outcomes, with controller checks and a small catalog view if the technique warrants it. Fixture selection must not be described as real authentication or JWT signature validation.
-3. Preserve cookie/OIDC event and custom-policy techniques as standalone references after targeted review. Keep real provider setup optional and outside the default demonstration.
+The preserved summary is sufficient for the selected showcase. No further policy review or source files are required.
 
-Follow with the authored-content completion/close/player/print adapter reference and selected policy/PDF review. All archive families retain unreviewed material; temp stays required and untouched.
+The review was intentionally selective. Unused historical material is outside the completed showcase scope, not a pending task.
 
-No runtime changes were made in this review; builds/browser checks were not rerun because only inventory/handoff documentation changed. Validation consisted of read-only ZIP enumeration/hashing, source comparisons, XML parsing/counts, targeted call-site inspection and Markdown whitespace checking.
+No runtime changes were made in this review; builds/browser checks were not rerun because only inventory/handoff documentation changed. Validation consisted of source comparisons, XML parsing/counts, targeted call-site inspection and Markdown whitespace checking.
 
 ## 5. Follow-up: identity reference preservation (2026-12-28)
 
-The owner visually reviewed the claims/policy catalog and reported PASS. The next selected preservation slice semantically reviewed the historical cookie/OIDC event flow, custom-policy layer structure, and the one-page OIDC PDF. Fictional summaries, safe boundaries, and explicit non-deployment caveats are now in [212-cookie-oidc-and-custom-policy-reference.md](./212-cookie-oidc-and-custom-policy-reference.md). No historical code, XML, tenant identifiers, endpoint values, keys, credentials, or business claim values were copied. Nothing under `temp/` was modified.
+The owner visually reviewed the claims/policy catalog and reported PASS. The next selected preservation slice semantically reviewed the historical cookie/OIDC event flow and custom-policy layer structure. Fictional summaries, safe boundaries, and explicit non-deployment caveats are now in [212-cookie-oidc-and-custom-policy-reference.md](./212-cookie-oidc-and-custom-policy-reference.md). No historical code, XML, tenant identifiers, endpoint values, keys, credentials, or business claim values were copied. Nothing under `temp/` was modified.
 
-The standalone authored-content adapter reference remains the next recommended archive-preservation slice. The wider archive is still not fully reviewed or salvaged.
+The online training course flow was subsequently summarized in document 213. The wider archive is still not fully reviewed or salvaged.
 
-## 6. Follow-up: authored-content reference preservation (2026-12-28)
+## 6. Follow-up: online training course reference (2026-12-28)
 
-The selected authored-content hooks are now summarized in [213-authored-content-adapter-reference.md](./213-authored-content-adapter-reference.md). The reference documents player-variable initialization, separate completion/close actions, print preparation, and explicit source/origin/payload validation using fictional ACME examples. It does not copy the exported training media or vendor runtime.
+The selected online course flow is summarized in [213-online-training-course-integration.md](./213-online-training-course-integration.md). It describes passing display information to the course, separately reporting completion and closing the course, printing a certificate, and checking course messages before the app acts on them.
 
-The wider archive review found a host-side completion prototype in `testRepo/AJAX-Temp-Testing#2.txt`: duplicate `CompletedAt` handling, lookup-before-insert behavior, and a proposed POST to `api/Account/SetExportReadinessInternalTraining`. `testRepo5` contains an EF `ExportReadiness` model/table mapping, and `testRepo6` contains a generated Dataverse `aus_exportreadiness` entity and active/expiry/organisation query prototype. No completed implementation of the proposed API route or end-to-end iframe-host/API wiring was located. The completion API call may occur immediately from the host or later when the iframe closes and the host resumes; the archive does not establish a definitive timing.
+The wider archive review found an app-side completion prototype in `testRepo/AJAX-Temp-Testing#2.txt`: it accounts for repeated completion messages, checks for an existing record, and proposes a POST to `api/Account/SetExportReadinessInternalTraining`. `testRepo5` contains an EF `ExportReadiness` data model, and `testRepo6` contains a Dataverse training-completion record and query example. No completed implementation of the proposed API route or end-to-end course-to-app-to-CRM flow was found. The app may have sent the CRM update as soon as the course reported completion or after the user closed the course; the historical material does not establish which.
 
-No runtime was started and no archive file was modified. Remaining non-source assets, PDFs/media, other ZIP entries, and policy details remain outside this preservation slice.
+No runtime was started and no archive file was modified. Remaining policy details are outside this preservation slice.

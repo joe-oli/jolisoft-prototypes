@@ -1,6 +1,6 @@
 # Cookie, OIDC, and custom-policy reference
 
-Reviewed: 2026-12-28. This is a technique reference derived from selected local archive material, not a runnable authentication setup. The archive remains read-only; no provider was contacted and no policy was deployed.
+Reviewed: 2026-12-28. This is a standalone summary of a previous review of authentication examples, not a runnable sign-in setup. The source files used for that review are not required to read this document and are not assumed to remain available. No provider was contacted and no policy was deployed.
 
 ## Cookie and OpenID Connect event flow
 
@@ -27,9 +27,9 @@ Keep authentication, profile normalization, and authorization as separate steps.
 
 For a real integration, rely on the OIDC handler for state, nonce, signature, issuer, and audience validation. Read claims from its validated principal, then apply explicit shape/size checks before profile mapping. Prefer deterministic local work in callbacks; put external profile resolution behind a service with explicit timeouts and failure behavior, outside token-validation event code. Do not log tokens or personal claims. Persist tokens only when the application has a concrete need and a defined protection/retention policy; keep any client secret in a secret provider, never in source or checked-in settings. Set challenge scheme, callback paths, cookie flags, lifetimes, and API-versus-browser behavior intentionally for the actual deployment.
 
-## Reading the custom-policy layers
+## What the historical sign-in policy set described
 
-The reviewed XML set is a layered policy family, not five independent sign-in applications:
+The historical material described a layered set of Azure AD B2C custom policies. These XML settings define sign-in steps and how identity information is passed between them; they are not five separate applications. This summary stands on its own and does not rely on the original XML files being present.
 
 | Layer role | Observed purpose |
 | --- | --- |
@@ -39,20 +39,15 @@ The reviewed XML set is a layered policy family, not five independent sign-in ap
 | Extension | Application-specific technical profiles and provider integrations layered on the base policies. |
 | Signing-key variant | A small variant that supplies signing-related profiles and exchanges; its presence alone does not prove a complete or deployable chain. |
 
-The useful design technique is to separate reusable claims/transforms, protocol technical profiles, orchestration journeys, and application-specific extensions. A policy author can then follow a journey from its step, to its claims exchange, to the referenced technical profile and its input/output claims, while checking the inherited base chain.
+The useful design idea is to separate reusable identity-data rules, sign-in connection settings, the ordered sign-in steps, and application-specific settings. A reviewer can follow each sign-in step to the connection settings and identity data it uses, while checking how the shared policy layers fit together.
 
-Before treating any such policy as deployable, validate that the complete inheritance chain is compatible, every referenced policy/profile/transform/claim exists, protocol metadata and callbacks are correct, and key material is available through the intended secure deployment mechanism. Exercise the actual provider flow in an isolated test tenant and verify both successful and rejected journeys. XML well-formedness, node counts, and references in a source tree are not evidence of a successful sign-in or a safe production policy.
+Before treating a policy like this as deployable, check that all layers and references fit together, the sign-in connections and return addresses are correct, and signing keys are supplied securely. Test successful and rejected sign-ins in an isolated provider account. A structural review of XML alone does not prove that sign-in works or is safe for production.
 
 No tenant identifiers, policy IDs, endpoints, application IDs, key names, credentials, or business claim values from the archive are reproduced here. Any future example should use fictional ACME identities and non-routable `.invalid` endpoints, and should not include deployable key material.
 
-## What the one-page OIDC PDF contributes
 
-The PDF is a generic configuration overview. Its useful checklist is the purpose of authority, client ID, response type, requested scopes, callback and sign-out callback paths, token persistence, and claim-type mapping. It does not document a verified provider or successful sign-in.
+## Scope and status
 
-Treat its code and values as illustrative only. In particular, its default challenge is set to the cookie handler even though an OIDC handler is registered by name; its token-persistence choice should not be enabled without a specific need. Do not reuse any sample authority, client ID, or client-secret value. Configure an explicit OIDC challenge scheme and source environment-specific settings securely.
+This document preserves the selected concepts in fictional terms; it adds no authentication package, controller, route, provider configuration, or policy XML. The local claims/policy demo remains unchanged and must not be presented as real authentication. The online training course and CRM flow is documented separately in [213](./213-online-training-course-integration.md). No further authentication or policy work is planned for this repository.
 
-## Boundaries and next work
-
-This document preserves the selected concepts in fictional terms; it adds no authentication package, controller, route, provider configuration, or policy XML. The local claims/policy demo remains unchanged and must not be presented as real authentication. The next distinct archive-preservation slice is the authored-content adapter (player initialization, completion versus close, and print preparation), without copying training media or duplicating the existing DynamicQuestions handshake.
-
-Review evidence and limits are recorded in [210](./210-remaining-archive-review.md), section 2. The selected source archive was inspected read-only and remains required; its remaining contents are not declared salvaged.
+Review evidence and limits are recorded in [210](./210-remaining-archive-review.md), section 1. This summary records an earlier read-only review and does not require the original source files to be available.

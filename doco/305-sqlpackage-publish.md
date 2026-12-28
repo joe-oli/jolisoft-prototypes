@@ -24,7 +24,7 @@ From the repository root:
 
 The helper builds the SQL project, then writes the SQLPackage plan into `artifacts/database/`. It does not change the database without `-Publish`. It enables `BlockOnPossibleDataLoss`, disables `DropObjectsNotInSource`, and disables `ScriptDatabaseOptions` so schema deployment preserves the server-managed database settings.
 
-On this workspace SQLPackage is installed at `artifacts/tools/sqlpackage.exe`. In the current PowerShell session, add it to PATH before running the helper:
+If SQLPackage is not already on PATH, install it into the ignored workspace tool folder. This recreates `artifacts/tools`; then add that folder to PATH before running the helper:
 
 ```powershell
 $env:PATH = (Join-Path (Get-Location) 'artifacts/tools') + ';' + $env:PATH

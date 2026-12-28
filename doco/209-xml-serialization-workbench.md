@@ -98,4 +98,4 @@ The script uses installed Edge and DynamicQuestions' existing Playwright depende
 
 Validation on 2026-10-23: catalog production build and lint passed. Production-browser checks passed populated/null samples, Unicode/metacharacter round trip, alternate prefixes, null/empty/zero values, malformed XML/JSON, wrong namespaces, DTD/unknown-element rejection, retained editors/results, API-error recovery and mobile-width checks. Agent inspected desktop/mobile screenshots: readable with no panel overflow. Temporary API/UI stopped. No backend changes in this slice; prior 92 API checks remain backend evidence. Owner visual review is pending.
 
-Selected XML extraction is implemented. After owner review, return to selective archive inventory (ZIP contents and authentication/embedded-content experiments), rather than expanding this workbench without a specific technique to preserve.
+Selected XML extraction is implemented. After owner review, return to selective archive inventory (authentication/embedded-content experiments), rather than expanding this workbench without a specific technique to preserve.

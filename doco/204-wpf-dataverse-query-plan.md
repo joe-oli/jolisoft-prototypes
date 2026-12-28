@@ -1,6 +1,6 @@
 ﻿# WPFTools: Dataverse queries without a live service
 
-Status: filter, organisation inner-join, local paging, fixture state-choice metadata, deterministic retry and selected typed SDK LINQ filters/organisation join implemented, updated 2026-10-04. Retry and LINQ demos have separate windows. SDK LINQ paging and arbitrary LINQ compatibility remain unverified. See `WPFTools/README.md` for scope and limitations.
+Status: filter, organisation inner-join, local paging, fixture state-choice metadata, deterministic retry and selected typed SDK LINQ filters/organisation join implemented, updated 2026-10-04. Retry and LINQ demos have separate windows. LINQ paging and arbitrary LINQ compatibility are outside the selected local-demo scope. See `WPFTools/README.md` for scope and limitations.
 
 ## 1. The service boundary
 
@@ -12,8 +12,7 @@ For the local workbench, preserve that boundary:
 WPF query action
     -> real SDK QueryExpression
     -> IOrganizationService
-        -> default: local fake evaluates against fictional records
-        -> optional future adapter: authenticated Dataverse service
+        -> local fake evaluates against fictional records
     -> SDK EntityCollection
     -> results grid / JSON / diagnostics
 ```
@@ -68,24 +67,24 @@ The fake and future real service can share the same SDK interface and query code
 
 ## 6. Completion review — 4 October 2026
 
-The owner visually verified all selected runnable examples, including the typed LINQ organisation join. The implementation checkpoint passed the full solution build with zero warnings/errors and all 55 headless checks. The selected local scope is complete; further emulator features are optional, not completion blockers.
+The owner visually verified all selected runnable examples, including the typed LINQ organisation join. The implementation checkpoint passed the full solution build with zero warnings/errors and all 55 headless checks. The selected local scope is complete; no additional emulator features are planned.
 
 | Planned technique | Delivered scope / deliberate limit |
 | --- | --- |
 | SDK entities and lookups | Real SDK Entity, EntityReference, OptionSetValue and AliasedValue fixtures/results. |
 | Filters and projection | Selected columns, equality, null tests, date ranges and nested AND/OR. |
-| Ordering | Stable assessment-ID ordering for local paging. Explicit custom OrderExpression support deferred. |
-| Joins | One lookup inner join; root and linked aliased predicates. Nested/outer joins deferred. |
+| Ordering | Stable assessment-ID ordering for local paging. Custom OrderExpression support is outside the selected scope. |
+| Joins | One lookup inner join; root and linked aliased predicates. Nested/outer joins are outside the selected scope. |
 | Paging | Automatic retrieve-all loop, MoreRecords and local continuation cookies; no UI paging controls. |
-| Metadata | Published assessment state choices and English labels only; broad metadata deferred. |
+| Metadata | Published assessment state choices and English labels only; broader metadata is outside the selected scope. |
 | Failures | Separate deterministic retry window with limits, increasing waits and cancellation; no real server fault classification. |
-| SDK LINQ | Actual provider translation, typed filter query and organisation join, verified against direct QueryExpression. LINQ paging remains unverified. |
+| SDK LINQ | Actual provider translation, typed filter query and organisation join, verified against direct QueryExpression. LINQ paging is outside the selected scope. |
 | Unsupported features | Explicit errors, including unknown aliases and translated unsupported operators. |
-| Model generation | Handwritten fixture models clearly identified. Archive settings preserved as reference; live regeneration deferred. |
+| Model generation | Handwritten fixture models clearly identified. Archive settings are reference material; live regeneration is not part of the local demonstration. |
 
 ## 7. Model-builder configuration lineage
 
 The archived `WpfDotnetCore/Model/builderSettings.json` lists explicit entity names. Its `XModel/builderSettings.json` contrasts that with account/contact plus a wildcard entity filter. It also demonstrates SDK-message filters, entity/message/option-set output folders, a namespace and `serviceContextName` configuration. Both are read-only historical references.
 
-For a future Jolisoft live model-builder example, use fictional ACME entities, a small explicit filter and Jolisoft namespace/context identity. Current fixtures do not provide the complete metadata required for that generation workflow. Do not describe the handwritten models or this completion review as a successful live scaffold.
+Live model generation is intentionally not pursued: the showcase uses local fixtures and has no real Dataverse server or cloud environment. The archived settings remain explanatory material only; they are not an outstanding feature request. Do not describe the handwritten models or this completion review as a successful live scaffold.
 

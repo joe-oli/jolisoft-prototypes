@@ -125,4 +125,4 @@ Owner visual review follow-up (2026-12-28): PASS.
 
 ## 6. Remaining curation
 
-Selected runnable claims/profile/policy scope is implemented and owner-reviewed PASS. Historical cookie/OIDC and custom-policy/PDF concepts are preserved in document 212. The authored-content player/completion/close/print adapter is the next standalone reference identified in document 210. Other source areas are not yet independently salvaged in full; temp remains required. Do not expand authentication on existing demos without a specific request.
+Selected runnable claims/profile/policy scope is implemented and owner-reviewed PASS. Historical cookie/OIDC and custom-policy concepts are summarized in document 212. The online training course and CRM flow is summarized in document 213. Unselected historical source material is outside the completed showcase scope; `temp/` remains the required read-only archive. Do not expand authentication on existing demos without a specific request.

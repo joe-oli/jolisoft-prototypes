@@ -3,9 +3,9 @@
 Status: SQL workflow, hosted forms/foundations, selected WPFTools, HTTP diagnostics, local documents, XML and local claims/policy runnable scopes implemented
 Last revised: 2026-12-28
 
-Current complete/TODO checklist: [source inventory, section 0](102-source-inventory.md#0-end-of-session-checklist--28-december-2026). Resume through `999-handoff.md`. The owner has reviewed the claims/policy catalog and reported PASS; selected cookie/OIDC and custom-policy/PDF concepts are preserved in document 212, and authored-content adaptation concepts are preserved in document 213. The next action is a new owner/agent-selected scope rather than a mandatory preservation order.
+Current project status: [source inventory, section 0](102-source-inventory.md#0-current-status--28-december-2026). The owner has reviewed the claims/policy catalog and reported PASS; selected cookie/OIDC and custom-policy concepts are summarized in document 212, and the online training course and CRM flow is summarized in document 213. The selected showcase scope is complete; no further work is planned.
 
-Current resume point: XML workbench is implemented and owner confirmed PASS (document 209). Selective ZIP/authentication/embedded-content review is recorded in document 210; local claims/profile/policy runnable scope is implemented and owner-reviewed PASS (document 211); selected cookie/OIDC and custom-policy/PDF concepts are preserved in document 212. Next preserve the authored-content adapter. The owner stopped the API; normal solution build and all 153 checks including HTTP passed at the last recorded checkpoint. HTTP diagnostics is complete and owner-tested. Local blob/document storage is implemented (document 208) and owner confirmed its upload location. WPFTools and selected RJSF/AJV are closed; additional references are in documents 206 and 207. Keep passes near ten minutes and report at each checkpoint.
+Current status: XML workbench is implemented and owner confirmed PASS (document 209). The authentication review is recorded in document 210; local claims/profile/policy runnable scope is implemented and owner-reviewed PASS (document 211); the selected cookie/OIDC and online training course references are documents 212 and 213. The owner stopped the API; normal solution build and all 153 checks including HTTP passed at the last recorded checkpoint. HTTP diagnostics is complete and owner-tested. Local blob/document storage is implemented (document 208), and the owner confirmed its upload location. WPFTools and selected RJSF/AJV are closed; references are in documents 206 and 207. The selected repository scope is complete.
 
 Proposed repository name: `jolisoft-prototypes`
 
@@ -101,12 +101,12 @@ Use numbered Markdown files so the archive remains easy to scan and extend:
 2. Add catalog entries and navigation for the planned systems. **Complete.**
 3. Add one thin vertical full-system slice with a minimal schema, API, middleware, UI, and fake service boundary. **Complete; browser create/list/restart verified against Linux SQL Server.**
 4. Compare the dynamic-question implementations and document whether they remain separate or are merged. **Complete; focused assessment and separate foundations page share a build and controls.**
-5. Add the remaining full-system and WPF/Dataverse examples incrementally, keeping each buildable.
+5. Add the selected full-system and WPF/Dataverse examples incrementally, keeping each buildable. **Selected scope complete; no additional examples are planned.**
 6. Keep configuration and private local references in `secrets`.
 7. Update this document as decisions change.
 
 ## Scope boundary
 
-The active relational target is now Linux SQL Server at `192.168.1.20,1433`. The 2026-10-03 owner update supersedes the old Windows instance; see `999-handoff.md` for verified state.
+The active relational target is database `JolisoftDemoDB` on Linux SQL Server at `192.168.1.20,1433`. The 2026-10-03 owner update supersedes the old Windows instance; see `999-handoff.md` for verified state.
 
-Do not modify or delete source material under `temp` during curation. Other than that, the useful techniques, integrations, mocks, local services, full-system examples, and supporting tooling are all candidates for inclusion in the personal archive.
+Do not modify or delete source material under `temp` during curation. The selected useful techniques, integrations, mocks, local services, full-system examples, and supporting tooling are already represented in the personal archive; additional historical material is outside the completed scope.
