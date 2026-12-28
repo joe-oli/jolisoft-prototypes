@@ -9,7 +9,7 @@ Stop the API before running the command so its output assembly is not locked dur
 ```powershell
 $env:DB_PASSWORD = 'dev_user1'
 $connection = "Server=192.168.1.20,1433;Database=JolisoftDemoDB;User Id=dev_user1;Password=$env:DB_PASSWORD;TrustServerCertificate=True;Encrypt=False;Application Name=JolisoftEfScaffold;Command Timeout=180"
-Set-Location C:\PROJECTS\EMDG
+Set-Location (git rev-parse --show-toplevel)
 dotnet ef dbcontext scaffold $connection Microsoft.EntityFrameworkCore.SqlServer `
   --project .\Jolisoft.Demo.EFLayer `
   --startup-project .\Jolisoft.Demo.WebAPI `

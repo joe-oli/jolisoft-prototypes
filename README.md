@@ -1,0 +1,3 @@
+This is a private, local-first collection of Jolisoft prototypes that preserves useful software techniques as runnable examples and small systems. It includes a React/TypeScript catalog and .NET 10 projects demonstrating database-first APIs, dynamic forms, Dataverse-style queries using local fakes, diagnostics, document storage, XML serialization, and identity/policy concepts.
+
+The examples favor fictional data and local services over live cloud or CRM dependencies. The repository is intended as a practical reference and learning showcase—not a single production application—and its selected scope is complete.

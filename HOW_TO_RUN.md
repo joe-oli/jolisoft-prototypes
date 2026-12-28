@@ -5,7 +5,7 @@ These are separate local demonstrations. DynamicQuestions and its foundations pa
 ## 1. Initial setup and builds
 
 ```powershell
-Set-Location C:\PROJECTS\EMDG
+Set-Location (git rev-parse --show-toplevel)
 .\Build-Local-Backend.ps1
 Set-Location .\ShowcaseShell
 npm ci
@@ -78,7 +78,7 @@ See [303-sql-backed-workflow-test.md](./doco/303-sql-backed-workflow-test.md) fo
 ## 2. DynamicQuestions and RJSF foundations
 
 ```powershell
-Set-Location C:\PROJECTS\EMDG\DynamicQuestions
+Set-Location (Join-Path (git rev-parse --show-toplevel) 'DynamicQuestions')
 npm run dev -- --host localhost --port 6174 --strictPort
 ```
 
@@ -100,7 +100,7 @@ These checks use installed Edge in headless mode and isolated browser storage.
 ## 3. API and catalog stack
 
 ```powershell
-Set-Location C:\PROJECTS\EMDG
+Set-Location (git rev-parse --show-toplevel)
 .\Start-Local-Stack.ps1
 ```
 
@@ -132,7 +132,7 @@ For local claims and policy scenarios, open `http://localhost:6173/#identity-fix
 Supply the private Linux connection string as described in `doco/305-sqlpackage-publish.md`. If needed, install SQLPackage into the ignored workspace tool folder:
 
 ```powershell
-Set-Location C:\PROJECTS\EMDG
+Set-Location (git rev-parse --show-toplevel)
 dotnet tool install Microsoft.SqlPackage --tool-path .\artifacts\tools
 $env:PATH = (Join-Path (Get-Location) 'artifacts/tools') + ';' + $env:PATH
 .\Publish-Local-Database.ps1
