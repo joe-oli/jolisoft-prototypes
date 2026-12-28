@@ -4,7 +4,7 @@ Last updated: 2026-12-28
 
 ## Read this first
 
-Current checkpoint (2026-12-28): the owner visually reviewed the claims/policy catalog and reported PASS. Historical cookie/OIDC and custom-policy/PDF concepts are preserved in [212-cookie-oidc-and-custom-policy-reference.md](212-cookie-oidc-and-custom-policy-reference.md). Authored-content player variables, separate completion/close actions, print preparation, and source/origin guards are now preserved in [213-authored-content-adapter-reference.md](213-authored-content-adapter-reference.md). The next step is the owner's or an agent's choice: continue selective archive review, or address another explicitly selected maintenance task. The authoritative checklist is [source inventory, section 0](102-source-inventory.md#0-end-of-session-checklist--28-december-2026). `temp/` remains required and read-only; deeper archive review remains open. No pending SQL deployment or EF regeneration. Local testing commands are indexed in [HOW_TO_RUN.md](../HOW_TO_RUN.md#automated-checks).
+Current checkpoint (2026-12-28): the owner visually reviewed the claims/policy catalog and reported PASS. Historical cookie/OIDC and custom-policy/PDF concepts are preserved in [212-cookie-oidc-and-custom-policy-reference.md](212-cookie-oidc-and-custom-policy-reference.md). Authored-content player variables, separate completion/close actions, print preparation, and source/origin guards are now preserved in [213-authored-content-adapter-reference.md](213-authored-content-adapter-reference.md). NuGet cryptography advisories are also remediated by 10.0.16 EF/cryptography packages; the solution audit is clean and the build/checks pass. The next step is an owner/agent-selected archive review or another explicit maintenance task. The authoritative checklist is [source inventory, section 0](102-source-inventory.md#0-end-of-session-checklist--28-december-2026). `temp/` remains required and read-only; deeper archive review remains open. No pending SQL deployment or EF regeneration. Local testing commands are indexed in [HOW_TO_RUN.md](../HOW_TO_RUN.md#automated-checks).
 
 Previous checkpoint, 2026-10-23: [local claims/profile/policy runnable scope](211-local-claims-and-authorization.md) was implemented, including catalog view and production-browser verification. All seven actual HTTP scenarios, error recovery and mobile layout passed browser checks; agent inspected screenshots. The owner has since visually reviewed the page and reported PASS. Backend evidence remains 153 passing checks and a solution build with existing warnings. Fixture evaluation never signs in the caller or changes existing demo access. XML owner PASS recorded; WPFTools/selected RJSF remain closed. Passes stay near ten minutes.
 
@@ -14,7 +14,7 @@ This is a private, local-first archive of Jolisoft prototypes. Follow root `AGEN
 
 ## Current shape and decisions
 
-- Active backend: .NET 10, controller-based ASP.NET Core Web API, EF Core 10.0.8.
+- Active backend: .NET 10, controller-based ASP.NET Core Web API, EF Core 10.0.16.
 - `Jolisoft.Demo.Database` owns the schema through its Microsoft.Build.Sql project.
 - `Jolisoft.Demo.EFLayer` owns generated entities and context. Regenerate; do not hand-edit.
 - `ShowcaseShell` is the React/TypeScript/Vite catalog, with Bootstrap and CSS Modules for new local overrides.

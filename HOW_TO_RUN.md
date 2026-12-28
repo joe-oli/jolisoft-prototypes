@@ -33,6 +33,14 @@ dotnet run --project .\WPFTools\Jolisoft.WPFTools.Checks\Jolisoft.WPFTools.Check
 
 The WebAPI checks are a console runner, not a `dotnet test` project; the last recorded run printed 153 passing backend checks, including live HTTP checks. WPFTools has a separate console-check runner and requires no API, SQL, or Dataverse service. These are distinct check programs; run both to cover both areas.
 
+To repeat the NuGet vulnerability audit:
+
+```powershell
+dotnet list .\Jolisoft.Prototypes.slnx package --vulnerable --include-transitive
+```
+
+The 2026-12-28 maintenance review upgraded EF and cryptography packages within the 10.0 line; see [214-nuget-cryptography-maintenance.md](./doco/214-nuget-cryptography-maintenance.md).
+
 ### Frontend checks
 
 Run from each frontend directory:

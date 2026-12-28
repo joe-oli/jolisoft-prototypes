@@ -20,9 +20,8 @@ This is the current completion/TODO list for resuming later. Detailed source not
 Remaining TODOs, in recommended order:
 
 - [ ] Agent/owner as selected: continue selective preservation beyond the completed identity and authored-content references. Review remaining non-source ZIP assets, PDFs/media and policy details only in bounded slices.
-- [ ] Agent, separate maintenance task: review the existing NuGet cryptography vulnerability warnings recorded by builds. No package upgrades were made during these slices.
 
-Latest evidence: 153 backend checks including HTTP passed; claims/policy catalog build, lint, production Edge scenarios, error recovery and mobile layout passed; owner visual review PASS. Selected identity and authored-content references are recorded in [212](212-cookie-oidc-and-custom-policy-reference.md) and [213](213-authored-content-adapter-reference.md). No pending SQL deployment or EF regeneration. Keep work near ten-minute checkpoints, verify root `temp/` exists before repository work, and do not modify/delete it or treat archive curation as complete.
+Latest evidence: 153 backend checks including HTTP passed; claims/policy catalog build, lint, production Edge scenarios, error recovery and mobile layout passed; owner visual review PASS. NuGet cryptography advisories were remediated on 2026-12-28 by upgrading EF and cryptography packages within the 10.0 servicing line; the solution audit is clean, the build has zero warnings/errors, and 121 API plus 55 WPF console checks pass. Selected identity and authored-content references are recorded in [212](212-cookie-oidc-and-custom-policy-reference.md) and [213](213-authored-content-adapter-reference.md). No pending SQL deployment or EF regeneration. Keep work near ten-minute checkpoints, verify root `temp/` exists before repository work, and do not modify/delete it or treat archive curation as complete.
 
 ## 1. Archive families
 

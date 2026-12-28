@@ -66,7 +66,7 @@ See ../doco/204-wpf-dataverse-query-plan.md for source lineage and the wider ext
 
 The WPF project builds and all seven console checks pass. A concurrent build initially locked the shared core output; rerunning sequentially passed. Build these related projects sequentially.
 
-On 2026-10-04, the owner visually verified the WPF window and checkbox filters. The XML dependency was updated from 10.0.9 to 10.0.10, the patched version identified by the [Microsoft advisory](https://github.com/advisories/GHSA-23rf-6693-g89p). The WPF build then passed with zero warnings and zero errors; all seven console checks passed. NuGet's direct/transitive vulnerability audit reported no vulnerable packages for the WPF project using the current sources. Audit results are time-dependent.
+On 2026-10-04, the owner visually verified the WPF window and checkbox filters. The XML dependency was upgraded from 10.0.9 to 10.0.10 at that checkpoint. On 2026-12-28 it was upgraded again to 10.0.16 together with the EF/PKCS cryptography packages; the solution audit reports no vulnerable packages. The WPF build passed with zero warnings and zero errors, all WPF console checks passed, and audit results remain time-dependent.
 
 Solution/catalog integration was completed on 2026-10-04. The root solution build passed with zero warnings/errors, the catalog production build and lint check passed, and all seven checks passed using the solution-built output.
 
